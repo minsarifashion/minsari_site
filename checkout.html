@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="img/logo.png"><link rel="stylesheet" href="style.css"><script src="pixel.js"></script><script src="products.js"></script><script src="app.js"></script><title>Checkout | Minsari Fashion</title></head><body style="background:#f6f4f1">
+<div id="site-head"></div>
+<main class="wrap"><div class="co">
+<div>
+ <h1>Checkout</h1>
+ <a class="waline" target="_blank" id="waq">INQUIRY VIA WHATSAPP · +254 110 989 983</a>
+ <div class="card"><h2>Contact information</h2>
+  <label class="f"><span>Full name *</span><input id="name" autocomplete="name"></label>
+  <label class="f"><span>Phone (M-Pesa / rider) *</span><input id="phone" type="tel" placeholder="07XX XXX XXX" autocomplete="tel"></label>
+ </div>
+ <div class="card"><h2>Delivery</h2>
+  <label class="f"><span>Delivery option *</span><select id="zone"></select></label>
+  <label class="f" id="addrwrap"><span>Full delivery address *</span><textarea id="addr" rows="2" placeholder="Area, building or street, house or office number"></textarea></label>
+  <label class="f"><span>Preferred delivery day and time</span><input id="when" placeholder="e.g. Tomorrow afternoon"></label>
+  <label class="f" id="twowrap" style="display:none"><span><input type="checkbox" id="two" style="width:auto;margin-right:8px">Bring two sizes for me to try (Nairobi, coats)</span></label>
+ </div>
+ <div class="card pay"><h2>Payment method *</h2>
+  <label class="dis"><input type="radio" name="pay" value="mpesa" disabled><div><b>M-Pesa (pay now)</b><small>Coming soon: you'll get a payment prompt on your phone.</small></div></label>
+  <label id="podlab"><input type="radio" name="pay" value="pod" checked><div><b>Pay on delivery</b><small>Nairobi only. Pay by M-Pesa when your order arrives and you're happy with it.</small></div></label>
+  <label><input type="radio" name="pay" value="whatsapp"><div><b>Order via WhatsApp</b><small>Send your order to us and we'll confirm stock, delivery and payment with you.</small></div></label>
+  <label class="f" style="border:0;padding:0;display:block;cursor:default"><span>Order note</span><textarea id="note" rows="2"></textarea></label>
+  <p style="font-size:13px;color:#666;margin:6px 0 16px">Returns & exchanges: within 3 working days, unworn and in original condition. <a href="policies.html#returns" style="text-decoration:underline">View full policy →</a></p>
+  <button class="btn" style="width:100%" id="place">Place order</button>
+  <p style="font-size:12px;color:#888;margin-top:10px">Placing your order opens WhatsApp with your order details so we can confirm it with you.</p>
+ </div>
+</div>
+<div class="card" style="position:sticky;top:96px"><h2 style="font-size:16px;letter-spacing:.12em">ORDER SUMMARY</h2><div id="items"></div>
+ <div class="tot"><span>Subtotal</span><span id="sub"></span></div>
+ <div class="tot"><span>Delivery fee</span><span id="del"></span></div>
+ <div style="font-size:12px;color:#777" id="delnote"></div>
+ <div class="tot big"><span>Total</span><span id="tot"></span></div>
+</div>
+</div></main>
+<div id="site-foot"></div>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ var Z=MINSARI.delivery,zs=document.getElementById('zone');
+ zs.innerHTML=Z.map(function(z){return '<option value="'+z.id+'">'+z.label+'</option>';}).join('');
+ document.getElementById('waq').href=waLink('Hi Minsari, I have a question about my order.');
+ function calc(){
+  var c=fixCart(),sub=0,hasShorts=false,hasCoat=false;
+  document.getElementById('items').innerHTML=c.length?c.map(function(i,k){var p=prod(i.id);sub+=p.price*i.qty;if(p.type==='shorts')hasShorts=true;else hasCoat=true;
+   return '<div class="sum-item"><img src="img/'+p.imgs[0]+'.jpg" alt=""><div><b>'+p.name+'</b><br><span style="color:#777">'+p.color+' · '+i.size+' · Qty '+i.qty+'</span><br><span style="color:#999;font-size:12px">'+p.code+'</span> <button data-k="'+k+'">Remove</button></div><div>'+KSh(p.price*i.qty)+'</div></div>';}).join(''):'<p style="color:#777;padding:10px 0">Your bag is empty. <a href="index.html#new" style="text-decoration:underline">Shop now</a></p>';
+  var z=Z.find(function(x){return x.id===zs.value;}),fee=hasShorts&&!hasCoat?z.fee:0;
+  document.getElementById('sub').textContent=KSh(sub);
+  document.getElementById('del').textContent=fee?KSh(fee):'Free';
+  document.getElementById('delnote').textContent=hasCoat?'Coats are delivered free.':(z.label+': '+KSh(z.fee));
+  document.getElementById('tot').textContent=KSh(sub+fee);
+  document.getElementById('addrwrap').style.display=z.id==='pickup'?'none':'block';
+  document.getElementById('twowrap').style.display=(hasCoat&&z.pod&&z.id!=='pickup')?'block':'none';
+  var pod=document.querySelector('input[value=pod]'),lab=document.getElementById('podlab');
+  pod.disabled=!z.pod;lab.classList.toggle('dis',!z.pod);
+  if(!z.pod&&pod.checked)document.querySelector('input[value=whatsapp]').checked=true;
+  document.querySelectorAll('.sum-item .rm').forEach(function(b){b.onclick=function(){var c=getCart();c.splice(+b.dataset.k,1);setCart(c);calc();};});document.querySelectorAll('.sum-item .q').forEach(function(b){b.onclick=function(){changeQty(+b.dataset.k,+b.dataset.d);calc();};});
+  return {c:c,sub:sub,fee:fee,z:z};
+ }
+ zs.onchange=calc;calc();var _oc=window.closeDrawer;window.closeDrawer=function(){_oc();calc();};
+ var c0=getCart();if(c0.length)track('InitiateCheckout',{num_items:c0.length,currency:'KES'});
+ document.getElementById('place').onclick=function(){
+  var r=calc(),name=document.getElementById('name').value.trim(),ph=document.getElementById('phone').value.trim(),ad=document.getElementById('addr').value.trim();
+  if(!r.c.length){toast('Your bag is empty');return;}
+  if(!name||!ph||(r.z.id!=='pickup'&&!ad)){toast('Please fill in your name, phone and address');return;}
+  var pay=document.querySelector('input[name=pay]:checked').value;
+  var d=new Date(),id='MS-'+String(d.getFullYear()).slice(2)+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'-'+Math.floor(1000+Math.random()*9000);
+  var lines=r.c.map(function(i){var p=prod(i.id);return '• '+p.name+' ('+p.code+') – '+i.size+' x'+i.qty+' – '+KSh(p.price*i.qty);}).join('\n');
+  var msg='NEW ORDER '+id+'\n'+lines+'\nDelivery: '+r.z.label+' – '+(r.fee?KSh(r.fee):'Free')+'\nTOTAL: '+KSh(r.sub+r.fee)+
+   '\nPayment: '+(pay==='pod'?'Pay on delivery':'Confirm on WhatsApp')+(document.getElementById('two').checked?'\nPlease bring two sizes to try':'')+
+   '\n\nName: '+name+'\nPhone: '+ph+(ad?'\nAddress: '+ad:'')+(document.getElementById('when').value?'\nTime: '+document.getElementById('when').value:'')+(document.getElementById('note').value?'\nNote: '+document.getElementById('note').value:'')+(adSource()?'\nSource: '+adSource():'');
+  track('Lead',{value:r.sub+r.fee,currency:'KES'}); // not a Purchase: purchases are counted only after payment
+  window.open(waLink(msg),'_blank');
+  setCart([]);calc();toast('Order '+id+' sent. We\'ll confirm on WhatsApp.');
+ };
+});
+</script></body></html>

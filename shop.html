@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="img/logo.png"><link rel="stylesheet" href="style.css"><script src="pixel.js"></script><script src="products.js"></script><script src="app.js"></script><title>Shop all | Minsari Fashion</title></head><body>
+<div id="site-head"></div>
+<main class="wrap"><div class="shop">
+ <aside class="filt"><h1 id="st">Shop All</h1><div style="color:#777;font-size:13px" id="cnt"></div>
+  <h4>SORT BY</h4><label><input type="radio" name="s" value="rec" checked> Recommended</label><label><input type="radio" name="s" value="lo"> Price: low to high</label><label><input type="radio" name="s" value="hi"> Price: high to low</label>
+  <h4>CATEGORY</h4><label><input type="radio" name="c" value="all"> All</label><label><input type="radio" name="c" value="coats"> All coats</label><label><input type="radio" name="c" value="teddy"> Teddy coats</label><label><input type="radio" name="c" value="belted"> Belted coats</label><label><input type="radio" name="c" value="shorts"> Shorts</label>
+  <h4>SIZE IN STOCK</h4><label><input type="radio" name="z" value="" checked> Any</label><label><input type="radio" name="z" value="S"> S</label><label><input type="radio" name="z" value="M"> M</label><label><input type="radio" name="z" value="L"> L</label><label><input type="radio" name="z" value="XL"> XL</label>
+ </aside>
+ <div class="grid" id="g"></div>
+</div></main>
+<div id="site-foot"></div>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ var q=new URLSearchParams(location.search).get('cat')||'all';
+ var cr=document.querySelector('input[name=c][value="'+q+'"]')||document.querySelector('input[name=c][value=all]');cr.checked=true;
+ var T={all:'Shop All',coats:'Coats',teddy:'Teddy Coats',belted:'Belted Coats',shorts:'Shorts'};
+ function draw(){var c=document.querySelector('input[name=c]:checked').value,s=document.querySelector('input[name=s]:checked').value,z=document.querySelector('input[name=z]:checked').value;
+  var L=MINSARI.products.filter(function(p){return c==='all'||(c==='coats'?p.type==='coat':p.cat===c);}).filter(function(p){return !z||(p.stock[z]||0)>0;});
+  if(s==='lo')L.sort(function(a,b){return a.price-b.price;});if(s==='hi')L.sort(function(a,b){return b.price-a.price;});
+  document.getElementById('st').textContent=T[c];document.getElementById('cnt').textContent=L.length+' item'+(L.length===1?'':'s');
+  document.getElementById('g').innerHTML=L.length?L.map(pcardHTML).join(''):'<p style="color:#777">Nothing in that size right now. <a href="#" onclick="showVVIP();return false;" style="text-decoration:underline">Join the VVIP list</a> to hear when it\'s back.</p>';reveal();}
+ document.querySelectorAll('.filt input').forEach(function(i){i.onchange=draw;});draw();
+});
+</script></body></html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="img/logo.png"><link rel="stylesheet" href="style.css"><script src="pixel.js"></script><script src="products.js"></script><script src="app.js"></script>
+<title>Minsari Fashion | Premium women's coats in Nairobi</title>
+<meta name="description" content="Teddy coats, belted faux shearling coats and faux leather shorts. Free delivery on coats. Pay on delivery in Nairobi. We bring two sizes to try.">
+<meta property="og:title" content="Minsari Fashion"><meta property="og:image" content="img/slide1.jpg"></head><body>
+<div id="site-head"></div>
+<div class="slider" id="slider">
+ <div class="slide on"><img class="bg" src="img/slide1.jpg" alt=""><img class="fg" src="img/slide1.jpg" alt="Camel teddy coat in the rain"><div class="cap"><div class="kicker">THE COAT EDIT · RAINY SEASON</div><h1>Warmth,<br>worn well.</h1><p>Teddy coats for cold mornings, rainy evenings and long journeys.</p><a class="pill" href="shop.html?cat=teddy">Shop teddy coats</a></div></div>
+ <div class="slide"><img class="bg" src="img/slide2.jpg" alt=""><img class="fg" src="img/slide2.jpg" alt="Black belted coat"><div class="cap"><div class="kicker">BELTED FAUX SHEARLING</div><h1>Quietly<br>noticed.</h1><p>Faux leather coats lined in plush faux fur. Free delivery, pay on delivery in Nairobi.</p><a class="pill" href="shop.html?cat=belted">Shop belted coats</a></div></div>
+ <div class="slide"><img class="bg" src="img/slide3.jpg" alt=""><img class="fg" src="img/slide3.jpg" alt="Cognac faux leather shorts"><div class="cap"><div class="kicker">NEW IN · KSH 2,299</div><h1>Made to<br>move.</h1><p>Pleated faux leather shorts with a knot tie belt. Sizes S to XL.</p><a class="pill" href="product.html?id=shorts">Shop the shorts</a></div></div>
+ <button class="sarrow l" aria-label="Previous">‹</button><button class="sarrow r" aria-label="Next">›</button>
+ <div class="dots"></div>
+</div>
+
+<section class="block"><div class="wrap">
+ <div class="eyebrow rv">Collections</div><div class="h2 rv">Shop by category</div>
+ <div class="cats">
+  <a class="cat rv" href="shop.html?cat=teddy"><img src="img/cat_teddy.jpg" alt="Teddy coats"><span>Teddy Coats</span></a>
+  <a class="cat rv" href="shop.html?cat=belted"><img src="img/cat_belted.jpg" alt="Belted coats"><span>Belted Coats</span></a>
+  <a class="cat rv" href="shop.html?cat=shorts"><img src="img/cat_shorts.jpg" alt="Shorts"><span>Shorts</span></a>
+ </div>
+</div></section>
+
+<section class="block" id="story" style="padding-top:0"><div class="wrap">
+ <div class="split rv">
+  <div><div class="eyebrow">Made for Nairobi</div><h3>Our Story</h3><p>Minsari is a Nairobi fashion label for women who would rather own one coat that works than three that don't. Considered pieces, real service, delivered to your door.</p><a href="policies.html#about">DISCOVER →</a></div>
+  <div class="dark"><div class="eyebrow" style="color:#aaa">Try at your door</div><h3>Two sizes, one visit</h3><p>Unsure of your size? In Nairobi our rider brings two sizes. Keep the one that fits and pay on delivery. Coats are delivered free.</p><a href="shop.html?cat=coats">CHOOSE YOUR COAT →</a></div>
+ </div>
+</div></section>
+
+<section class="block" id="new" style="padding-top:0"><div class="wrap">
+ <div class="row-head"><div><div class="eyebrow rv">Just in</div><div class="h2 rv">New Arrivals</div></div><a href="shop.html">VIEW ALL</a></div>
+ <div class="rowwrap"><button class="narrow l" aria-label="Scroll left">‹</button><div class="track" id="t1"></div><button class="narrow r" aria-label="Scroll right">›</button></div>
+</div></section>
+
+<section class="block" style="padding-top:0"><div class="wrap">
+ <div class="row-head"><div><div class="eyebrow red rv">Limited stock</div><div class="h2 rv">Last few pieces</div></div><a href="shop.html">VIEW ALL</a></div>
+ <div class="rowwrap"><button class="narrow l" aria-label="Scroll left">‹</button><div class="track" id="t2"></div><button class="narrow r" aria-label="Scroll right">›</button></div>
+</div></section>
+
+<section class="block" style="background:#f6f4f1"><div class="wrap">
+ <div class="eyebrow red rv">Why Minsari</div><div class="h2 rv">Shopping made personal</div>
+ <div class="why">
+  <div class="rv"><b>We bring two sizes</b><p>In Nairobi, try two sizes at your door and keep the one that fits.</p></div>
+  <div class="rv"><b>Pay on delivery</b><p>In Nairobi, pay by M-Pesa when your order arrives and you're happy with it.</p></div>
+  <div class="rv"><b>Free delivery on coats</b><p>Every coat is delivered free. Shorts delivery depends on your area.</p></div>
+ </div>
+</div></section>
+<div id="site-foot"></div>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ var P=MINSARI.products;
+ document.getElementById('t1').innerHTML=P.map(pcardHTML).join('');
+ var low=P.filter(function(p){var l=Object.values(p.stock).reduce(function(a,b){return a+b;},0);return l>0&&l<=3;});
+ document.getElementById('t2').innerHTML=(low.length?low:P).map(pcardHTML).join('');
+ document.querySelectorAll('.track').forEach(makeTrack);reveal();
+ // hero slider
+ var S=document.querySelectorAll('.slide'),D=document.querySelector('.dots'),i=0,tm;
+ D.innerHTML=[].map.call(S,function(_,k){return '<button aria-label="Slide '+(k+1)+'"'+(k===0?' class="on"':'')+'></button>';}).join('');
+ function go(n){S[i].classList.remove('on');D.children[i].classList.remove('on');i=(n+S.length)%S.length;S[i].classList.add('on');D.children[i].classList.add('on');clearInterval(tm);tm=setInterval(function(){go(i+1);},6000);}
+ [].forEach.call(D.children,function(b,k){b.onclick=function(){go(k);};});
+ document.querySelector('.sarrow.l').onclick=function(){go(i-1);};document.querySelector('.sarrow.r').onclick=function(){go(i+1);};
+ tm=setInterval(function(){go(i+1);},6000);
+});
+</script>
+</body></html>

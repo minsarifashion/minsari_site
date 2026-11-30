@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="img/logo.png"><link rel="stylesheet" href="style.css"><script src="pixel.js"></script><script src="products.js"></script><script src="app.js"></script><title>Minsari Fashion</title></head><body>
+<div id="site-head"></div>
+<main class="wrap"><div class="pp" id="pp"></div></main>
+<div id="site-foot"></div>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ var id=new URLSearchParams(location.search).get('id')||'camel',p=prod(id)||MINSARI.products[0];
+ document.title=p.name+' | '+p.code+' | Minsari Fashion';
+ var sizes=Object.keys(p.stock),first=sizes.find(function(s){return p.stock[s]>0;})||sizes[0];
+ var st={size:first,qty:1,img:0};
+ function render(){
+  var out=p.stock[st.size]<=0,room=canAdd(p.id,st.size),ib=inCart(p.id,st.size);if(st.qty>Math.max(room,1))st.qty=Math.max(room,1);
+  document.getElementById('pp').innerHTML=
+  '<div class="gal"><img class="main" src="img/'+p.imgs[st.img]+'.jpg" alt="'+p.name+'"><div class="thumbs">'+p.imgs.map(function(im,i){return '<img src="img/'+im+'.jpg" data-i="'+i+'" class="'+(i===st.img?'on':'')+'" alt="">';}).join('')+'</div></div>'+
+  '<div><div class="code">PRODUCT CODE: '+p.code+'</div><h1>'+p.name+'</h1><div class="price">'+KSh(p.price)+'</div>'+
+  '<div class="lab">Colour</div><div class="opts"><button class="opt on">'+p.color+'</button></div>'+
+  '<div class="lab">Size</div><div class="opts">'+sizes.map(function(s){return '<button class="opt sz '+(s===st.size?'on ':'')+(p.stock[s]<=0?'out':'')+'" data-s="'+s+'">'+s+'</button>';}).join('')+'</div>'+
+  (!out&&ib?'<p class="note" style="color:#555">You have '+ib+' in your bag'+(room?'':' — that\'s all we have in '+st.size)+'.</p>':'')+(out?'<p class="note">'+st.size+' is sold out right now. Tap below to join the waiting list and we\'ll message you when it\'s back.</p>':(p.stock[st.size]<=2?'<p class="note">Only '+p.stock[st.size]+' left in '+st.size+'.</p>':''))+
+  '<div class="lab">Quantity</div><div class="qty"><button id="m">−</button><span>'+st.qty+'</span><button id="pl">+</button></div>'+
+  (out?'<div class="buy"><a class="btn" style="grid-column:1/-1" target="_blank" href="'+waLink('Hi Minsari, please add me to the waiting list for the '+p.name+' ('+p.code+') in size '+st.size+'.')+'">Notify me when it\'s back</a></div>':
+  (room?'<div class="buy"><button class="btn" id="add">Add to bag</button><button class="btn light" id="now">Buy now</button></div>':'<div class="buy"><a class="btn" style="grid-column:1/-1" href="checkout.html">All available '+st.size+' are in your bag · Checkout</a></div>'))+
+  '<a class="btn wa" target="_blank" id="wa" href="'+waLink('Hi Minsari, I\'m interested in the '+p.name+' ('+p.code+'), size '+st.size+'.'+(adSource()?' ['+adSource()+']':''))+'">Inquiry via WhatsApp · +254 110 989 983</a>'+
+  '<div class="acc"><details open><summary>DESCRIPTION</summary><div class="in">'+p.desc+'</div></details>'+
+  '<details><summary>SIZE GUIDE</summary><div class="in">'+SIZE_TABLES[p.type]+'</div></details>'+
+  '<details><summary>SERVICE</summary><div class="in"><ul>'+(p.type==='coat'?'<li>Free delivery on coats across Kenya.</li><li>In Nairobi our rider can bring two sizes so you try before you pay.</li>':'<li>Delivery: Nairobi CBD KSh 300, other Nairobi areas KSh 500, outside Nairobi KSh 400.</li>')+'<li>Pay on delivery in Nairobi. Outside Nairobi, payment is confirmed before dispatch.</li><li>Exchange or return within 3 working days of receiving your order, if the item is unworn, undamaged and in its original condition. <a href="policies.html#returns" style="text-decoration:underline">Full policy</a></li></ul></div></details></div>'+
+  '</div>';
+  document.querySelectorAll('.thumbs img').forEach(function(t){t.onclick=function(){st.img=+t.dataset.i;render();};});
+  document.querySelectorAll('.sz').forEach(function(b){b.onclick=function(){st.size=b.dataset.s;render();};});
+  document.getElementById('m').onclick=function(){if(st.qty>1){st.qty--;render();}};
+  document.getElementById('pl').onclick=function(){if(st.qty<room){st.qty++;render();}else toast('Only '+p.stock[st.size]+' available in '+st.size+'.');};
+  var a=document.getElementById('add');if(a)a.onclick=function(){if(addToCart(p.id,st.size,st.qty)){st.qty=1;render();}};
+  var n=document.getElementById('now');if(n)n.onclick=function(){addToCart(p.id,st.size,st.qty);location.href='checkout.html';};
+  window._rerender=render;
+  document.getElementById('wa').onclick=function(){track('Contact',{content_ids:[p.code]});};
+ }
+ render();var _o=window.closeDrawer;window.closeDrawer=function(){_o();render();};track('ViewContent',{content_ids:[p.code],content_name:p.name,value:p.price,currency:'KES'});
+});
+</script></body></html>
