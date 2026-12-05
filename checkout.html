@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded',function(){
  function calc(){
   var c=fixCart(),sub=0,hasShorts=false,hasCoat=false;
   document.getElementById('items').innerHTML=c.length?c.map(function(i,k){var p=prod(i.id);sub+=p.price*i.qty;if(p.type==='shorts')hasShorts=true;else hasCoat=true;
-   return '<div class="sum-item"><img src="img/'+p.imgs[0]+'.jpg" alt=""><div><b>'+p.name+'</b><br><span style="color:#777">'+p.color+' · '+i.size+' · Qty '+i.qty+'</span><br><span style="color:#999;font-size:12px">'+p.code+'</span> <button data-k="'+k+'">Remove</button></div><div>'+KSh(p.price*i.qty)+'</div></div>';}).join(''):'<p style="color:#777;padding:10px 0">Your bag is empty. <a href="index.html#new" style="text-decoration:underline">Shop now</a></p>';
+   return '<div class="sum-item"><img src="img/'+p.imgs[0]+'.jpg" alt=""><div><b>'+p.name+'</b><br><span style="color:#777">'+p.color+' · '+i.size+' · Qty '+i.qty+'</span><br><span style="color:#999;font-size:12px">'+p.code+'</span> <button class="rm" data-k="'+k+'">Remove</button></div><div>'+KSh(p.price*i.qty)+'</div></div>';}).join(''):'<p style="color:#777;padding:10px 0">Your bag is empty. <a href="index.html#new" style="text-decoration:underline">Shop now</a></p>';
   var z=Z.find(function(x){return x.id===zs.value;}),fee=hasShorts&&!hasCoat?z.fee:0;
   document.getElementById('sub').textContent=KSh(sub);
   document.getElementById('del').textContent=fee?KSh(fee):'Free';
@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded',function(){
   return {c:c,sub:sub,fee:fee,z:z};
  }
  zs.onchange=calc;calc();var _oc=window.closeDrawer;window.closeDrawer=function(){_oc();calc();};
- var c0=getCart();if(c0.length)track('InitiateCheckout',{num_items:c0.length,currency:'KES'});
+ var c0=getCart();if(c0.length){var v0=c0.reduce(function(a,i){return a+prod(i.id).price*i.qty;},0);track('InitiateCheckout',{content_ids:c0.map(function(i){return prod(i.id).code;}),content_type:'product',num_items:c0.reduce(function(a,i){return a+i.qty;},0),value:v0,currency:'KES'});}
  document.getElementById('place').onclick=function(){
   var r=calc(),name=document.getElementById('name').value.trim(),ph=document.getElementById('phone').value.trim(),ad=document.getElementById('addr').value.trim();
   if(!r.c.length){toast('Your bag is empty');return;}
@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded',function(){
   var msg='NEW ORDER '+id+'\n'+lines+'\nDelivery: '+r.z.label+' – '+(r.fee?KSh(r.fee):'Free')+'\nTOTAL: '+KSh(r.sub+r.fee)+
    '\nPayment: '+(pay==='pod'?'Pay on delivery':'Confirm on WhatsApp')+(document.getElementById('two').checked?'\nPlease bring two sizes to try':'')+
    '\n\nName: '+name+'\nPhone: '+ph+(ad?'\nAddress: '+ad:'')+(document.getElementById('when').value?'\nTime: '+document.getElementById('when').value:'')+(document.getElementById('note').value?'\nNote: '+document.getElementById('note').value:'')+(adSource()?'\nSource: '+adSource():'');
-  track('Lead',{value:r.sub+r.fee,currency:'KES'}); // not a Purchase: purchases are counted only after payment
+ track('Lead',{content_ids:r.c.map(function(i){return prod(i.id).code;}),content_type:'product',num_items:r.c.reduce(function(a,i){return a+i.qty;},0),value:r.sub+r.fee,currency:'KES'});
   window.open(waLink(msg),'_blank');
   setCart([]);calc();toast('Order '+id+' sent. We\'ll confirm on WhatsApp.');
  };

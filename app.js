@@ -67,7 +67,7 @@ function showVVIP(){try{localStorage.setItem('minsari_vvip','1');}catch(e){}
  function close(){d.classList.remove('show');setTimeout(function(){d.remove();},300);}
  d.querySelector('.mx').onclick=close;d.querySelector('#vno').onclick=close;d.onclick=function(e){if(e.target===d)close();};
  d.querySelector('#vj').onclick=function(){var n=d.querySelector('#vn').value.trim(),p=d.querySelector('#vp').value.trim();if(!n||!p){toast('Please add your name and phone');return;}
-  track('Lead',{content_name:'VVIP list'});window.open(waLink('Hi Minsari, please add me to the VVIP list.\nName: '+n+'\nPhone: '+p+(d.querySelector('#vs').value?'\nSize: '+d.querySelector('#vs').value:'')),'_blank');close();};}
+  track('CompleteRegistration',{content_name:'VVIP list'});window.open(waLink('Hi Minsari, please add me to the VVIP list.\nName: '+n+'\nPhone: '+p+(d.querySelector('#vs').value?'\nSize: '+d.querySelector('#vs').value:'')),'_blank');close();};}
 window.showVVIP=showVVIP;
 window.SIZE_TABLES={
 coat:'<table class="size"><tr><th>Size</th><th>UK</th><th>EU</th><th>Chest width</th><th>Shoulder</th><th>Sleeve</th><th>Length</th></tr><tr><td>S</td><td>8</td><td>36</td><td>43.3</td><td>20.9</td><td>22.0</td><td>46.7</td></tr><tr><td>M</td><td>10</td><td>38</td><td>44.9</td><td>21.3</td><td>22.4</td><td>47.0</td></tr><tr><td>L</td><td>12</td><td>40</td><td>46.5</td><td>21.7</td><td>22.8</td><td>47.4</td></tr><tr><td>XL</td><td>14</td><td>42</td><td>48.0</td><td>22.0</td><td>23.0</td><td>47.8</td></tr></table><p style="font-size:12px;color:#777;margin-top:6px">Garment measurements in inches. Relaxed fit. Not sure? In Nairobi we bring two sizes to try.</p>',
