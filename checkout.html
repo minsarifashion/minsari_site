@@ -12,7 +12,7 @@
   <label class="f"><span>Delivery option *</span><select id="zone"></select></label>
   <label class="f" id="addrwrap"><span>Full delivery address *</span><textarea id="addr" rows="2" placeholder="Area, building or street, house or office number"></textarea></label>
   <label class="f"><span>Preferred delivery day and time</span><input id="when" placeholder="e.g. Tomorrow afternoon"></label>
-  <label class="f" id="twowrap" style="display:none"><span><input type="checkbox" id="two" style="width:auto;margin-right:8px">Bring two sizes for me to try (Nairobi, coats)</span></label>
+  <label class="f" id="twowrap" style="display:none"><span><input type="checkbox" id="two" style="width:auto;margin-right:8px">Bring two sizes for me to try (Nairobi)</span></label>
  </div>
  <div class="card pay"><h2>Payment method *</h2>
   <label class="dis"><input type="radio" name="pay" value="mpesa" disabled><div><b>M-Pesa (pay now)</b><small>Coming soon: you'll get a payment prompt on your phone.</small></div></label>
@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.getElementById('delnote').textContent=hasCoat?'Coats are delivered free.':(z.label+': '+KSh(z.fee));
   document.getElementById('tot').textContent=KSh(sub+fee);
   document.getElementById('addrwrap').style.display=z.id==='pickup'?'none':'block';
-  document.getElementById('twowrap').style.display=(hasCoat&&z.pod&&z.id!=='pickup')?'block':'none';
+  document.getElementById('twowrap').style.display=(z.pod&&z.id!=='pickup')?'block':'none';
   var pod=document.querySelector('input[value=pod]'),lab=document.getElementById('podlab');
   pod.disabled=!z.pod;lab.classList.toggle('dis',!z.pod);
   if(!z.pod&&pod.checked)document.querySelector('input[value=whatsapp]').checked=true;
