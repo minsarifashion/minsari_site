@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.getElementById('m').onclick=function(){if(st.qty>1){st.qty--;render();}};
   document.getElementById('pl').onclick=function(){if(st.qty<room){st.qty++;render();}else toast('Only '+p.stock[st.size]+' available in '+st.size+'.');};
   var a=document.getElementById('add');if(a)a.onclick=function(){if(addToCart(p.id,st.size,st.qty)){st.qty=1;render();}};
-  var n=document.getElementById('now');if(n)n.onclick=function(){addToCart(p.id,st.size,st.qty);location.href='checkout.html';};
+  var n=document.getElementById('now');if(n)n.onclick=function(){addToCart(p.id,st.size,st.qty);setTimeout(function(){location.href='checkout.html';},400);};
   window._rerender=render;
   document.getElementById('wa').onclick=function(){track('Contact',{content_ids:[p.code]});};
  }
