@@ -26,7 +26,7 @@ window.MINSARI = {
      stock:{S:0,M:1,L:0,XL:0},
      desc:'Pebbled black faux leather lined throughout in plush black faux fur, with fur collar and cuffs, fur-edged patch pockets and a matching tie belt.'},
     {id:'shorts', code:'MS-SH1', type:'shorts', cat:'shorts', name:'Faux Leather Pleated Shorts', price:2299, color:'Cognac',
-     imgs:['shorts1','shorts2','shorts3','shorts4','shorts5','shorts6'],
+     imgs:['shorts1','shorts2','shorts3','shorts4','shorts5'],
      stock:{S:2,M:2,L:3,XL:4},
      desc:'High-waisted, wide-leg pleated shorts in cognac faux leather (100% polyester PU) with a matching knot tie belt that adjusts the waist.'}
   ]
